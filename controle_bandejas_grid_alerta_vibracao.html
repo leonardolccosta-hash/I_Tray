@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   Controle de Bandejas | Infeeds
+  </title>
+  <style>
+   /* CSS: aparencia da pagina. Altere cores, tamanhos e espacamentos aqui. */
+
+   :root {
+  font-family:system-ui,-apple-system,Segoe UI,sans-serif;
+  color:#162238;
+  background:#f3f6fa
+}
+* {
+  box-sizing:border-box
+}
+body {
+  margin:0
+}
+header {
+  background:#ffe600;
+  padding:18px 24px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap
+}
+h1 {
+  font-size:23px;
+  margin:0
+}
+h2 {
+  font-size:19px;
+  margin:0 0 12px
+}
+.sub {
+  font-size:12px;
+  color:#536477
+}
+.wrap {
+  max-width:1200px;
+  margin:auto;
+  padding:20px
+}
+.stats,.cards {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px
+}
+.stat,.card,.panel {
+  background:#fff;
+  border:1px solid #e0e6ee;
+  border-radius:14px;
+  padding:16px;
+  box-shadow:0 2px 9px #1020300a
+}
+.stat strong {
+  display:block;
+  font-size:30px
+}
+.stat small {
+  color:#5a6678
+}
+.cards {
+  margin:18px 0
+}
+.card h3 {
+  margin:0;
+  font-size:16px
+}
+.cardhead {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:12px
+}
+.equip {
+  display:grid;
+  grid-template-columns:42px minmax(0,1fr) 42px;
+  gap:8px;
+  align-items:center
+}
+.side {
+  display:flex;
+  flex-direction:column;
+  gap:13px;
+  align-items:center
+}
+.center {
+  background:#eaf0f7;
+  border:2px solid #c7d3e3;
+  border-radius:10px;
+  min-height:110px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  font-weight:800;
+  font-size:14px
+}
+.large .center {
+  min-height:210px
+}
+.pos {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:2px;
+  font-size:10px;
+  color:#5c6877
+}
+.pos input {
+  appearance:none;
+  width:29px;
+  height:29px;
+  border:2px solid #aebccc;
+  border-radius:7px;
+  background:#e5e9ee;
+  cursor:pointer
+}
+.pos input[data-selected=true] {
+  outline:3px solid #2478df;
+  outline-offset:2px;
+  background:#d9eaff
+}
+.pos input:checked {
+  background:#17a65b;
+  border-color:#11884b
+}
+.pos input:checked:after {
+  content:'✓';
+  display:block;
+  color:white;
+  text-align:center;
+  font-weight:bold;
+  font-size:21px
+}
+.pos input:disabled {
+  cursor:not-allowed;
+  opacity:.6
+}
+.panels {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px
+}
+.panel {
+  margin-bottom:16px
+}
+button,select,input[type=number],input[type=text] {
+  font:inherit;
+  padding:10px;
+  border-radius:9px;
+  border:1px solid #c5d0df
+}
+button {
+  background:#273e65;
+  color:white;
+  border:0;
+  cursor:pointer;
+  font-weight:650
+}
+button:disabled {
+  opacity:.45;
+  cursor:not-allowed
+}
+.secondary {
+  background:#e9eff6;
+  color:#223a60
+}
+.actions {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap
+}
+.form {
+  display:grid;
+  grid-template-columns:1fr 1fr auto;
+  gap:8px;
+  align-items:end
+}
+label {
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  font-size:13px
+}
+.request {
+  padding:12px 0;
+  border-bottom:1px solid #e3e9ef
+}
+.request:last-child {
+  border:0
+}
+.request p {
+  margin:4px 0;
+  font-size:13px;
+  color:#526173
+}
+.pill {
+  display:inline-block;
+  border-radius:50px;
+  padding:3px 9px;
+  background:#fff0c5;
+  color:#795400;
+  font-size:12px
+}
+.pill.working {
+  background:#dcecff;
+  color:#1c5b9b
+}
+.pill.partial {
+  background:#ffe6c7;
+  color:#874800
+}
+.pill.done {
+  background:#d7f5e3;
+  color:#157347
+}
+.notice {
+  background:#fff9e4;
+  border:1px solid #f4d67a;
+  padding:10px;
+  border-radius:9px;
+  margin-bottom:12px;
+  font-size:13px
+}
+.error {
+  background:#ffe8e8;
+  border-color:#e9a1a1
+}
+.muted {
+  color:#657387;
+  font-size:13px
+}
+.hidden {
+  display:none
+}
+.count {
+  background:#e8eef7;
+  border-radius:30px;
+  padding:4px 9px;
+  font-size:12px
+}
+.log {
+  max-height:270px;
+  overflow:auto;
+  font-size:12px
+}
+.log div {
+  padding:8px 0;
+  border-bottom:1px solid #edf0f4
+}
+.badge {
+  background:#b62525;
+  color:#fff;
+  border-radius:30px;
+  padding:2px 8px
+}
+.activecard {
+  border-color:#2274d4;
+  box-shadow:0 0 0 2px #b7d6ff
+}
+.modalback {
+  position:fixed;
+  inset:0;
+  background:#14213d99;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
+  z-index:10
+}
+.modalback.hidden {
+  display:none
+}
+.modalbox {
+  background:white;
+  padding:24px;
+  border-radius:15px;
+  width:min(460px,100%)
+}
+.modalbox h2 {
+  margin-top:0
+}
+.modalbox p {
+  line-height:1.5
+}
+.modalbuttons {
+  display:flex;
+  justify-content:flex-end;
+  gap:9px;
+  margin-top:20px
+}
+.selected {
+  background:#e6f2ff
+}
+.footer {
+  margin:20px 0;
+  font-size:12px;
+  color:#64748b
+}
+@media(max-width:950px) {
+  .stats,.cards {
+    grid-template-columns:repeat(2,minmax(0,1fr))
+  }
+}
+@media(max-width:650px) {
+  .wrap {
+    padding:12px
+  }
+  .stats {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px
+  }
+  .cards,.panels {
+    grid-template-columns:1fr
+  }
+  .form {
+    grid-template-columns:1fr 1fr
+  }
+  .form button {
+    grid-column:1/-1
+  }
+  header {
+    padding:14px
+  }
+  h1 {
+    font-size:19px
+  }
+  .card {
+    padding:14px
+  }
+  .equip {
+    grid-template-columns:48px 1fr 48px
+  }
+  .pos input {
+    width:34px;
+    height:34px
+  }
+}
+  </style>
+ </head>
+ <body>
+  <header>
+   <div>
+    <h1>
+     📦 Controle de Bandejas
+    </h1>
+    <div class="sub">
+     Opera&ccedil;&atilde;o &bull; 8 Infeeds &bull; 40 posi&ccedil;&otilde;es
+    </div>
+   </div>
+   <div class="actions">
+    <button class="secondary" id="fullscreen" type="button" aria-pressed="false">
+     ⛶ Tela cheia
+    </button>
+    <button class="secondary" id="operationMode" type="button" aria-pressed="false">🔔 Ativar modo operação</button>
+    <button class="secondary" id="refresh">
+     &orarr; Atualizar
+    </button>
+    <button id="bell">
+     🔔 Pedidos
+     <span class="badge" id="badge">
+      0
+     </span>
+    </button>
+   </div>
+  </header>
+  <main class="wrap">
+   <div class="notice" id="warning">
+    Conectando ao estado compartilhado do Grid&hellip;
+   </div>
+   <section class="stats">
+    <div class="stat">
+     <small>
+      Pallets dispon&iacute;veis
+     </small>
+     <strong id="available">
+      0
+     </strong>
+    </div>
+    <div class="stat">
+     <small>
+      Posi&ccedil;&otilde;es vazias
+     </small>
+     <strong id="empty">
+      40
+     </strong>
+    </div>
+    <div class="stat">
+     <small>
+      Pedidos aguardando
+     </small>
+     <strong id="pending">
+      0
+     </strong>
+    </div>
+    <div class="stat">
+     <small>
+      Em atendimento
+     </small>
+     <strong id="working">
+      0
+     </strong>
+    </div>
+   </section>
+   <section class="cards" id="cards">
+    <section class="card" data-infeed="7" id="infeed-7">
+     <div class="cardhead">
+      <h3>
+       Infeed 7
+      </h3>
+      <span class="count" id="count-7">
+       0/4 pallets
+      </span>
+     </div>
+     <div class="equip">
+      <div class="side">
+       <label class="pos">
+        <input data-i="7" data-j="0" disabled="" type="checkbox"/>
+        <span>
+         E1
+        </span>
+       </label>
+       <label class="pos">
+        <input data-i="7" data-j="1" disabled="" type="checkbox"/>
+        <span>
+         E2
+        </span>
+       </label>
+      </div>
+      <div class="center">
+       INFEED 7
+      </div>
+      <div class="side">
+       <label class="pos">
+        <input data-i="7" data-j="2" disabled="" type="checkbox"/>
+        <span>
+         D1
+        </span>
+       </label>
+       <label class="pos">
+        <input data-i="7" data-j="3" disabled="" type="checkbox"/>
+        <span>
+         D2
+        </span>
+       </label>
+      </div>
+     </div>
+    </section>
+    <section class="card" data-infeed="8" id="infeed-8">
+     <div class="cardhead">
+      <h3>
+       Infeed 8
+      </h3>
+      <span class="count" id="count-8">
+       0/4 pallets
+      </span>
+     </div>
+     <div class="equip">
+      <div class="side">
+       <label class="pos">
+        <input data-i="8" data-j="0" disabled="" type="checkbox"/>
+        <span>
+         E1
+        </span>
+       </label>
+       <label class="pos">
+        <input data-i="8" data-j="1" disabled="" type="checkbox"/>
+        <span>
+         E2
+        </span>
+       </label>
+      </div>
+      <div class="center">
+       INFEED 8
+      </div>
+      <div class="side">
+       <label class="pos">
+        <input data-i="8" data-j="2" disabled="" type="checkbox"/>
+        <span>
+         D1
+        </span>
+       </label>
+       <label class="pos">
+        <input data-i="8" data-j="3" disabled="" type="checkbox"/>
+        <span>
+         D2
+        </span>
+       </label>
+      </div>
+     </div>
+    </section>
+    <section class="card" data-infeed="11" id="infeed-11">
+     <div class="cardhead">
+      <h3>
+       Infeed 11
+      </h3>
+      <span class="count" id="count-11">
+       0/4 pallets
+      </span>
+     </div>
+     <div class="equip">
+      <div class="side">
+       <label class="pos">
+        <input data-i="11" data-j="0" disabled="" type="checkbox"/>
+        <span>
+         E1
+        </span>
+       </label>
+       <label class="pos">
+        <input data-i="11" data-j="1" disabled="" type="checkbox"/>
+        <span>
+         E2
+        </span>
+       </label>
+      </div>
+      <div class="center">
+       INFEED 11
+      </div>
+      <div class="side">
+       <label class="pos">
+        <input data-i="11" data-j="2" disabled="" type="checkbox"/>
+        <span>
+         D1
+        </span>
+       </label>
+       <label class="pos">
+        <input data-i="11" data-j="3" disabled="" type="checkbox"/>
+        <span>
+         D2
+        </span>
+       </label>
+      </div>
+     </div>
+    </section>
+    <section class="card" data-infeed="12" id="infeed-12">
+     <div class="cardhead">
+      <h3>
+       Infeed 12
+      </h3>
+      <span class="count" id="count-12">
+       0/4 pallets
+      </span>
+     </div>
+     <div class="equip">
+      <div class="side">
+       <label class="pos">
+        <input data-i="12" data-j="0" disabled="" type="checkbox"/>
+        <span>
+         E1
+        </span>
+       </label>
+       <label class="pos">
+        <input data-i="12" data-j="1" disabled="" type="checkbox"/>
+        <span>
+         E2
+        </span>
+       </label>
+      </div>
+      <div class="center">
+       INFEED 12
+      </div>
+      <div class="side">
+       <label class="pos">
+        <input data-i="12" data-j="2" disabled="" type="checkbox"/>
+        <span>
+         D1
+        </span>
+       </label>
+       <label class="pos">
+        <input data-i="12" data-j="3" disabled="" type="checkbox"/>
+        <span>
+         D2
+        </span>
+       </label>
+      </div>
+     </div>
+    </section>
+    <section class="card" data-infeed="13" id="infeed-13">
+     <div class="cardhead">
+      <h3>
+       Infeed 13
+      </h3>
+      <span class="count" id="count-13">
+       0/4 pallets
+      </span>
+     </div>
+     <div class="equip">
+      <div class="side">
+       <label class="pos">
+        <input data-i="13" data-j="0" disabled="" type="checkbox"/>
+        <span>
+         E1
+        </span>
+       </label>
+       <label class="pos">
+        <input data-i="13" data-j="1" disabled="" type="checkbox"/>
+        <span>
+         E2
+        </span>
+       </label>
+      </div>
+      <div class="center">
+       INFEED 13
+      </div>
+      <div class="side">
+       <label class="pos">
+        <input data-i="13" data-j="2" disabled="" type="checkbox"/>
+        <span>
+         D1
+        </span>
+       </label>
+       <label class="pos">
+        <input data-i="13" data-j="3" disabled="" type="checkbox"/>
+        <span>
+         D2
+        </span>
+       </label>
+      </div>
+     </div>
+    </section>
+    <section class="card" data-infeed="14" id="infeed-14">
+     <div class="cardhead">
+      <h3>
+       Infeed 14
+      </h3>
+      <span class="count" id="count-14">
+       0/4 pallets
+      </span>
+     </div>
+     <div class="equip">
+      <div class="side">
+       <label class="pos">
+        <input data-i="14" data-j="0" disabled="" type="checkbox"/>
+        <span>
+         E1
+        </span>
+       </label>
+       <label class="pos">
+        <input data-i="14" data-j="1" disabled="" type="checkbox"/>
+        <span>
+         E2
+        </span>
+       </label>
+      </div>
+      <div class="center">
+       INFEED 14
+      </div>
+      <div class="side">
+       <label class="pos">
+        <input data-i="14" data-j="2" disabled="" type="checkbox"/>
+        <span>
+         D1
+        </span>
+       </label>
+       <label class="pos">
+        <input data-i="14" data-j="3" disabled="" type="checkbox"/>
+        <span>
+         D2
+        </span>
+       </label>
+      </div>
+     </div>
+    </section>
+    <section class="card large" data-infeed="22" id="infeed-22">
+     <div class="cardhead">
+      <h3>
+       Infeed 22
+      </h3>
+      <span class="count" id="count-22">
+       0/8 pallets
+      </span>
+     </div>
+     <div class="equip">
+      <div class="side">
+       <label class="pos">
+        <input data-i="22" data-j="0" disabled="" type="checkbox"/>
+        <span>
+         E1
+        </span>
+       </label>
+       <label class="pos">
+        <input data-i="22" data-j="1" disabled="" type="checkbox"/>
+        <span>
+         E2
+        </span>
+       </label>
+       <label class="pos">
+        <input data-i="22" data-j="2" disabled="" type="checkbox"/>
+        <span>
+         E3
+        </span>
+       </label>
+       <label class="pos">
+        <input data-i="22" data-j="3" disabled="" type="checkbox"/>
+        <span>
+         E4
+        </span>
+       </label>
+      </div>
+      <div class="center">
+       INFEED 22
+      </div>
+      <div class="side">
+       <label class="pos">
+        <input data-i="22" data-j="4" disabled="" type="checkbox"/>
+        <span>
+         D1
+        </span>
+       </label>
+       <label class="pos">
+        <input data-i="22" data-j="5" disabled="" type="checkbox"/>
+        <span>
+         D2
+        </span>
+       </label>
+       <label class="pos">
+        <input data-i="22" data-j="6" disabled="" type="checkbox"/>
+        <span>
+         D3
+        </span>
+       </label>
+       <label class="pos">
+        <input data-i="22" data-j="7" disabled="" type="checkbox"/>
+        <span>
+         D4
+        </span>
+       </label>
+      </div>
+     </div>
+    </section>
+    <section class="card large" data-infeed="21" id="infeed-21">
+     <div class="cardhead">
+      <h3>
+       Infeed 21
+      </h3>
+      <span class="count" id="count-21">
+       0/8 pallets
+      </span>
+     </div>
+     <div class="equip">
+      <div class="side">
+       <label class="pos">
+        <input data-i="21" data-j="0" disabled="" type="checkbox"/>
+        <span>
+         E1
+        </span>
+       </label>
+       <label class="pos">
+        <input data-i="21" data-j="1" disabled="" type="checkbox"/>
+        <span>
+         E2
+        </span>
+       </label>
+       <label class="pos">
+        <input data-i="21" data-j="2" disabled="" type="checkbox"/>
+        <span>
+         E3
+        </span>
+       </label>
+       <label class="pos">
+        <input data-i="21" data-j="3" disabled="" type="checkbox"/>
+        <span>
+         E4
+        </span>
+       </label>
+      </div>
+      <div class="center">
+       INFEED 21
+      </div>
+      <div class="side">
+       <label class="pos">
+        <input data-i="21" data-j="4" disabled="" type="checkbox"/>
+        <span>
+         D1
+        </span>
+       </label>
+       <label class="pos">
+        <input data-i="21" data-j="5" disabled="" type="checkbox"/>
+        <span>
+         D2
+        </span>
+       </label>
+       <label class="pos">
+        <input data-i="21" data-j="6" disabled="" type="checkbox"/>
+        <span>
+         D3
+        </span>
+       </label>
+       <label class="pos">
+        <input data-i="21" data-j="7" disabled="" type="checkbox"/>
+        <span>
+         D4
+        </span>
+       </label>
+      </div>
+     </div>
+    </section>
+   </section>
+   <div class="panels">
+    <section class="panel">
+     <h2>
+      Solicitar bandejas
+     </h2>
+     <form class="form" id="form">
+      <label>
+       Infeed
+       <select id="infeed">
+        <option value="7">
+         Infeed 7
+        </option>
+        <option value="8">
+         Infeed 8
+        </option>
+        <option value="11">
+         Infeed 11
+        </option>
+        <option value="12">
+         Infeed 12
+        </option>
+        <option value="13">
+         Infeed 13
+        </option>
+        <option value="14">
+         Infeed 14
+        </option>
+        <option value="22">
+         Infeed 22
+        </option>
+        <option value="21">
+         Infeed 21
+        </option>
+       </select>
+      </label>
+      <label>
+       Quantidade de pallets
+       <input id="quantity" max="100" min="1" required="" type="number" value="1"/>
+      </label>
+      <button id="submit" type="submit">
+       Enviar pedido
+      </button>
+     </form>
+     <p class="muted">
+      Qualquer pessoa com acesso ao documento pode solicitar. O REP pode entregar parcialmente e retomar depois. Qualquer operador pode retirar um pallet de uma posi&ccedil;&atilde;o ocupada, mediante confirma&ccedil;&atilde;o.
+     </p>
+    </section>
+    <section class="panel" id="notifications">
+     <h2>
+      🔔 Pedidos e abastecimento
+     </h2>
+     <label>
+      REP respons&aacute;vel pelo abastecimento
+      <select id="rep">
+      </select>
+     </label>
+     <p class="muted" id="identity-status">Verificando identificação corporativa...</p>
+     <div class="actions" id="manual-rep" style="margin:10px 0">
+      <input id="newrep" maxlength="60" placeholder="Cadastrar nome do REP" type="text"/>
+      <button class="secondary" id="addrep" type="button">
+       Adicionar REP
+      </button>
+     </div>
+     <div class="notice" id="activehint">
+      Selecione seu nome e aceite um pedido para liberar as posi&ccedil;&otilde;es.
+     </div>
+     <div class="hidden" id="deliverycontrols">
+      <label>
+       Quantos pallets voc&ecirc; est&aacute; levando nesta viagem?
+       <input id="tripqty" min="1" type="number" value="1"/>
+      </label>
+      <p class="muted" id="triphelp">
+      </p>
+      <div class="actions">
+       <button class="secondary" id="partialclose" type="button">
+        Encerrar esta viagem e liberar pr&oacute;ximo pedido
+       </button>
+      </div>
+     </div>
+     <div id="requests">
+     </div>
+    </section>
+   </div>
+   <section class="panel">
+    <h2>
+     Hist&oacute;rico de movimenta&ccedil;&otilde;es
+    </h2>
+    <div class="log" id="logs">
+    </div>
+   </section>
+   <p class="footer">
+    Qualquer pessoa com acesso ao documento pode registrar a retirada de um pallet. A identidade corporativa ser&aacute; usada quando dispon&iacute;vel. Caso contr&aacute;rio, o nome do REP &eacute; autodeclarado. A interface restringe o abastecimento ao REP que assumiu o pedido, mas o Grid.state n&atilde;o garante permiss&otilde;es individuais nem transa&ccedil;&otilde;es at&ocirc;micas. N&atilde;o usar como trilha de auditoria segura.
+   </p>
+  </main>
+  <div aria-labelledby="modaltitle" aria-modal="true" class="modalback hidden" id="modal" role="dialog">
+   <div class="modalbox">
+    <h2 id="modaltitle">
+     Confirmar abastecimento
+    </h2>
+    <p id="modaltext">
+    </p>
+    <div class="modalbuttons">
+     <button class="secondary" id="cancel" type="button">
+      Cancelar
+     </button>
+     <button id="confirm" type="button">
+      Confirmar pallet
+     </button>
+    </div>
+   </div>
+  </div>
+  <script>
+   // JAVASCRIPT: controla pedidos, atualiza os cards e conversa com o Grid.
+// Para mudar os nomes ou a posicao das caixas, edite as sections no HTML.
+
+   const $=id=>document.getElementById(id);
+let data = {};
+let busy = false;
+let loading = false;
+let selectedRep = "";
+let chosen = null;
+let tripPositions = [];
+let corporateUser = null;
+const AUTO_REFRESH_MS=20000;
+
+// ALERTAS E TELA LIGADA (RF)
+let operationMode = false;
+let soundContext = null;
+let wakeLock = null;
+let knownRequestIds = null;
+
+function requestIds(state) {
+  return new Set(Object.values(state)
+    .filter(item => item && item.type === 'request')
+    .map(item => item.id));
+}
+
+// Alerta de novos pedidos: som mais forte e vibracao no RF, quando permitidos.
+function vibrateNewOrder() {
+  if (!operationMode || typeof navigator.vibrate !== 'function') return;
+  try {
+    navigator.vibrate([250, 120, 250, 120, 350]);
+  } catch (error) {
+    console.warn('Vibracao indisponivel:', error);
+  }
+}
+
+function playNewOrderPing() {
+  if (!operationMode) return;
+
+  vibrateNewOrder();
+  if (!soundContext) return;
+
+  try {
+    if (soundContext.state === 'suspended') {
+      soundContext.resume().catch(() => {});
+    }
+
+    const start = soundContext.currentTime + 0.02;
+    // Tres bipes com timbre mais audivel em dispositivos RF.
+    [0, 0.28, 0.56].forEach(delay => {
+      const oscillator = soundContext.createOscillator();
+      const volume = soundContext.createGain();
+      oscillator.type = 'square';
+      oscillator.frequency.value = 950;
+      volume.gain.setValueAtTime(0.0001, start + delay);
+      volume.gain.linearRampToValueAtTime(0.35, start + delay + 0.02);
+      volume.gain.setValueAtTime(0.35, start + delay + 0.14);
+      volume.gain.exponentialRampToValueAtTime(0.0001, start + delay + 0.19);
+      oscillator.connect(volume);
+      volume.connect(soundContext.destination);
+      oscillator.start(start + delay);
+      oscillator.stop(start + delay + 0.2);
+    });
+  } catch (error) {
+    console.warn('Audio indisponivel:', error);
+  }
+}
+
+async function keepScreenAwake() {
+  if (!operationMode || document.hidden || wakeLock) return;
+  if (!('wakeLock' in navigator)) {
+    note('Alertas ativados. Este RF/navegador não oferece bloqueio de suspensão da tela.', true);
+    return;
+  }
+  try {
+    wakeLock = await navigator.wakeLock.request('screen');
+    wakeLock.addEventListener('release', () => { wakeLock = null; });
+  } catch (error) {
+    note('Alertas ativados, mas o RF não permitiu manter a tela ligada: ' + error.message, true);
+  }
+}
+
+async function setOperationMode(enabled) {
+  operationMode = enabled;
+  const button = $('operationMode');
+  button.textContent = enabled ? '🔕 Desativar modo operação' : '🔔 Ativar modo operação';
+  button.setAttribute('aria-pressed', String(enabled));
+  if (enabled) {
+    try {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (AudioContextClass) {
+        if (!soundContext) soundContext = new AudioContextClass();
+        await soundContext.resume();
+      } else {
+        note('Este navegador não oferece áudio via Web Audio.', true);
+      }
+    } catch (error) {
+      note('Não foi possível ativar o som: ' + error.message, true);
+    }
+    await keepScreenAwake();
+  } else {
+    if (wakeLock) {
+      try { await wakeLock.release(); } catch (error) { console.warn(error); }
+      wakeLock = null;
+    }
+    if (typeof navigator.vibrate === 'function') navigator.vibrate(0);
+    note('Modo operação desativado.');
+  }
+}
+
+const max = i => (i === 22 || i === 21) ? 8 : 4;
+const total=40;
+const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[c]));
+const now=()=>new Date().toLocaleString('pt-BR');
+const key=(i,j)=>`p_${i}_${j}`;
+const statusNames={
+  pending:'Pendente',working:'Em atendimento',partial:'Parcial • aguardando complemento',done:'Concluído'
+};
+function note(message,error=false){
+  $('warning').textContent=message;
+  $('warning').className='notice'+(error?' error':'')
+}
+function entry(type,message){
+  return {
+    type,message,when:now()
+  }
+}
+async function load(){
+  if(loading||busy)return;
+  if(!window.GRID?.state){
+    note('Abra este HTML dentro do Grid para ativar os dados compartilhados. Fora do Grid, o painel é apenas visual.',true);
+    render();
+    return
+  }
+  loading=true;
+  try{
+    const r=await GRID.state.get();
+    const next=r.state||{
+    };
+    const changed=JSON.stringify(data)!==JSON.stringify(next);
+    const incomingIds = requestIds(next);
+    const newOrders = knownRequestIds === null ? 0 :
+      [...incomingIds].filter(id => !knownRequestIds.has(id)).length;
+    knownRequestIds = incomingIds;
+    data=next;
+    if (newOrders > 0) {
+      playNewOrderPing();
+      document.title = `🔔 ${newOrders} novo(s) pedido(s) | Controle de Bandejas`;
+    }
+    note('Conectado ao Grid • atualização automática a cada 20 segundos.');
+    if(changed||!$('cards').children.length)render();
+  }catch(e){
+    note('Não foi possível carregar os dados do Grid: '+(e.message||e),true)
+  }
+  finally{
+    loading=false
+  }
+}
+async function write(patch){
+  if(busy)return false;
+  if(!window.GRID?.state){
+    note('Não é possível salvar fora do Grid.',true);
+    return false
+  }busy=true;
+  try{
+    await GRID.state.patch(patch);
+    busy=false;
+    await load();
+    return true
+  }catch(e){
+    note('Falha ao salvar: '+(e.message||e),true);
+    return false
+  }finally{
+    busy=false
+  }
+}
+function reps(){
+  return Object.values(data).filter(x=>x&&x.type==='rep').sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'))
+}
+function active(){
+  return Object.values(data).filter(x=>x&&x.type==='request'&&x.status==='working'&&x.rep===selectedRep).sort((a,b)=>a.created-b.created)[0]
+}
+// O Grid pode identificar o usuario no servidor. Testamos se a pagina tem acesso.
+// Se a API estiver bloqueada pelo iframe/CORS, mantemos a lista manual.
+async function identifyCorporateUser() {
+  try {
+    const response = await fetch('/api/v1/me', { credentials: 'include' });
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    const user = await response.json();
+    const id = user.username || user.user_id || user.id || user.email;
+    const name = user.name || user.full_name || user.display_name || user.username;
+    if (!id || !name) throw new Error('A API nao retornou identificacao utilizavel');
+    corporateUser = { id: 'corp_' + String(id), name: String(name) };
+    selectedRep = corporateUser.id;
+    $('identity-status').textContent = 'Identificacao corporativa: ' + corporateUser.name;
+    $('manual-rep').classList.add('hidden');
+    $('rep').disabled = true;
+  } catch (error) {
+    $('identity-status').textContent =
+      'Identificacao automatica indisponivel (' + error.message + '). Selecione seu nome abaixo.';
+    $('manual-rep').classList.remove('hidden');
+    $('rep').disabled = false;
+  }
+  render();
+}
+
+function repName(id) {
+  if (corporateUser && id === corporateUser.id) return corporateUser.name;
+  return reps().find(r => r.id === id)?.name || 'Nao atribuido';
+}
+
+function repOptions() {
+  const all = reps();
+  if (corporateUser) {
+    $('rep').innerHTML = '<option value="' + safe(corporateUser.id) + '">' +
+      safe(corporateUser.name) + ' (corporativo)</option>';
+    selectedRep = corporateUser.id;
+  } else {
+    $('rep').innerHTML = '<option value="">Selecione seu nome</option>' +
+      all.map(r => `<option value="${safe(r.id)}">${safe(r.name)}</option>`).join('');
+    if (!all.some(r => r.id === selectedRep)) selectedRep = '';
+  }
+  $('rep').value = selectedRep;
+}
+
+function render(){
+  repOptions();
+  const a=active();
+  if(!a)tripPositions=[];
+  $('deliverycontrols').classList.toggle('hidden',!a);
+  if(a){
+    const remaining=a.qty-(a.confirmed||0);
+    $('tripqty').max=remaining;
+    $('tripqty').value=Math.max(1,Math.min(remaining,Number($('tripqty').value)||1));
+    $('triphelp').textContent=`Faltam ${remaining} pallet(s) neste pedido. Selecione ${$('tripqty').value} posição(ões) vazia(s) no Infeed para esta viagem.`;
+  } $('activehint').textContent=a?`Pedido ativo: Infeed ${a.infeed} • ${a.confirmed||0}/${a.qty} pallets confirmados. Selecione uma posição vazia nesse Infeed.`:'Selecione seu nome e aceite um pedido para liberar as posições.';
+  // Cada Infeed ja esta escrito diretamente no HTML.
+  // Aqui apenas atualizamos as caixas e os contadores.
+  let filled = 0;
+  document.querySelectorAll('#cards .card').forEach(card => {
+    const i = Number(card.dataset.infeed);
+    const n = max(i);
+    let count = 0;
+
+    card.classList.toggle('activecard', Boolean(a && a.infeed === i));
+
+    card.querySelectorAll('input[data-j]').forEach(input => {
+      const j = Number(input.dataset.j);
+      const occupied = Boolean(data[key(i, j)]);
+      input.checked = occupied;
+      input.disabled = !window.GRID?.state || (!occupied && (!a || a.infeed !== i));
+      input.dataset.selected = tripPositions.some(p => p.i === i && p.j === j) ? 'true' : 'false';
+      if (occupied) { count++; filled++; }
+    });
+
+    $('count-' + i).textContent = count + '/' + n + ' pallets';
+  });
+  let req=Object.values(data).filter(x=>x&&x.type==='request').sort((a,b)=>b.created-a.created);
+  $('available').textContent=filled;
+  $('empty').textContent=total-filled;
+  $('pending').textContent=req.filter(x=>['pending','partial'].includes(x.status)).length;
+  $('working').textContent=req.filter(x=>x.status==='working').length;
+  $('badge').textContent=req.filter(x=>['pending','partial'].includes(x.status)).length;
+  $('requests').innerHTML=req.length?req.map(r=>`<div class="request"><b>Infeed ${r.infeed} • ${r.qty} pallet(s)</b> <span class="pill ${r.status}">${statusNames[r.status]||safe(r.status)}</span><p>Solicitado: ${safe(r.when)} • REP: ${safe(repName(r.rep))} • Confirmados: ${r.confirmed||0}/${r.qty}</p><div class="actions">${r.status==='pending'||r.status==='partial'?`<button data-action="working" data-id="${safe(r.id)}" ${
+    !selectedRep||!!a?'disabled':''
+  }>${
+    r.status==='partial'?'Retomar pedido':'Aceitar pedido'
+  }</button>`:''}${(['pending','partial'].includes(r.status) && !r.confirmed) ? `<button class="secondary" data-action="delete" data-id="${safe(r.id)}">Excluir pedido</button>` : ''}</div></div>`).join(''):'<p class="muted">Nenhum pedido registrado.</p>';
+  let logs=Object.values(data).filter(x=>x&&x.type==='log').sort((a,b)=>b.created-a.created).slice(0,100);
+  $('logs').innerHTML=logs.length?logs.map(l=>`<div>${safe(l.when)} — ${safe(l.message)}</div>`).join(''):'<p class="muted">Sem movimentações.</p>'
+}
+function logPatch(message){
+  let id='log_'+Date.now()+'_'+Math.random().toString(36).slice(2,8);
+  return {
+    [id]:{
+      ...entry('log',message),created:Date.now()
+    }
+  }
+}
+$('rep').addEventListener('change',e=>{
+  selectedRep=e.target.value;
+  render()
+});
+$('addrep').onclick=async()=>{
+  const name=$('newrep').value.trim();
+  if(name.length<2)return note('Informe um nome com pelo menos 2 caracteres.',true);
+  if(reps().some(r=>r.name.toLowerCase()===name.toLowerCase()))return note('Este REP já está cadastrado.',true);
+  const id='rep_'+Date.now()+'_'+Math.random().toString(36).slice(2,6);
+  if(await write({
+    [id]:{
+      type:'rep',id,name
+    }
+  })){
+    selectedRep=id;
+    $('newrep').value='';
+    render()
+  }
+};
+$('tripqty').addEventListener('change',()=>{
+  tripPositions=[];
+  render()
+});
+$('cards').addEventListener('change',e=>{
+  const t=e.target;
+  if(!t.matches('input[data-i]'))return;
+  t.checked=false;
+  const i=+t.dataset.i,j=+t.dataset.j,a=active();
+  if(data[key(i,j)]){
+    chosen={
+      kind:'remove',i,j
+    };
+    $('modaltitle').textContent='Confirmar retirada de pallet';
+    $('modaltext').textContent=`O pallet do Infeed ${i}, posição ${(j<max(i)/2?'E':'D')+(j%(max(i)/2)+1)}, foi consumido ou retirado? Ao confirmar, a posição ficará vazia. Essa retirada não altera a quantidade já entregue nos pedidos.`;
+    $('confirm').textContent='Confirmar retirada';
+    $('modal').classList.remove('hidden');
+    return
+  }if(!a||a.infeed!==i)return;
+  const qty=Number($('tripqty').value),remaining=a.qty-(a.confirmed||0);
+  if(!Number.isInteger(qty)||qty<1||qty>remaining)return note(`Escolha uma quantidade entre 1 e ${remaining}.`,true);
+  if(tripPositions.some(x=>x.i===i&&x.j===j))tripPositions=tripPositions.filter(x=>!(x.i===i&&x.j===j));
+  else tripPositions.push({
+    i,j
+  });
+  if(tripPositions.length===qty){
+    chosen={
+      kind:'deliver',positions:[...tripPositions],id:a.id,rep:selectedRep
+    };
+    $('modaltitle').textContent='Confirmar abastecimento';
+    $('confirm').textContent='Confirmar pallets';
+    $('modaltext').textContent=`Confirma o abastecimento de ${qty} pallet(s) no Infeed ${i}, nas posições ${tripPositions.map(x=>(x.j<max(i)/2?'E':'D')+(x.j%(max(i)/2)+1)).join(', ')}? O pedido ficará com ${(a.confirmed||0)+qty}/${a.qty} pallet(s) entregues. Se ainda faltar, você poderá encerrar esta viagem e retomar o pedido depois.`;
+    $('modal').classList.remove('hidden')
+  }render()
+});
+$('cancel').onclick=()=>{
+  chosen=null;
+  tripPositions=[];
+  $('modal').classList.add('hidden');
+  render()
+};
+$('confirm').onclick=async()=>{
+  if(!chosen)return;
+  const c=chosen;
+  chosen=null;
+  $('modal').classList.add('hidden');
+  $('confirm').disabled=true;
+  try{
+    if(c.kind==='remove'){
+      const fresh=(await GRID.state.get()).state||{
+      };
+      if(!fresh[key(c.i,c.j)]){
+        note('Esta posição já está vazia. Atualize a tela.',true);
+        await load();
+        return
+      }
+      const label=(c.j<max(c.i)/2?'E':'D')+(c.j%(max(c.i)/2)+1);
+      const ok=await write({
+        [key(c.i,c.j)]:false,...logPatch(`Pallet retirado ou consumido no Infeed ${c.i}, posição ${label} (operador: ${corporateUser?.name || "nao identificado"}).`)
+      });
+      if(ok)note(`Posição ${label} do Infeed ${c.i} liberada. Os pedidos anteriores permanecem inalterados.`);
+      return;
+    }
+    const fresh=(await GRID.state.get()).state||{
+    };
+    const r=fresh[c.id];
+    const qty=c.positions.length;
+    if(!r||r.status!=='working'||r.rep!==c.rep||c.positions.some(x=>fresh[key(x.i,x.j)])||Number(r.confirmed||0)+qty>r.qty){
+      note('Pedido ou posição mudou. Atualize e tente novamente.',true);
+      tripPositions=[];
+      await load();
+      return
+    }
+    const n=(r.confirmed||0)+qty;
+    const done=n>=r.qty;
+    const nomeDoRep=repName(c.rep);
+    const positionPatch=Object.fromEntries(c.positions.map(x=>[key(x.i,x.j),true]));
+    tripPositions=[];
+    const saved = await write({
+      ...positionPatch,[r.id]:{
+        ...r,confirmed:n,status:done?'done':'working',updated:now()
+      },...logPatch(`${nomeDoRep} entregou ${qty} pallet(s) no Infeed ${r.infeed}. Total entregue: ${n}/${r.qty}. ${done?'Pedido concluído.':'Pedido em andamento.'}`)
+    });
+    if(saved && !done)note(`Entrega registrada: ${n}/${r.qty}. Para atender outro pedido, clique em "Encerrar esta viagem".`)
+  }catch(e){
+    note('Erro ao confirmar: '+(e.message||e),true)
+  }finally{
+    $('confirm').disabled=false
+  }
+};
+$('partialclose').onclick=async()=>{
+  const a=active();
+  if(!a)return;
+  const nomeDoRep=repName(selectedRep);
+  if(!a.confirmed){
+    note('Nenhum pallet entregue nesta etapa. O pedido voltará para a fila.',false)
+  }tripPositions=[];
+  await write({
+    [a.id]:{
+      ...a,status:'partial',rep:'',updated:now()
+    },...logPatch(`${nomeDoRep} liberou o pedido do Infeed ${a.infeed} com ${a.confirmed||0}/${a.qty} pallet(s) entregues; poderá ser retomado.`)
+  })
+};
+$('form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const i=+$('infeed').value,q=+$('quantity').value;
+  if(!Number.isInteger(q)||q<1||q>max(i))return note(`A quantidade deve ser de 1 a ${max(i)} pallets para esse Infeed.`,true);
+  const id='req_'+Date.now()+'_'+Math.random().toString(36).slice(2,8);
+  $('submit').disabled=true;
+  await write({
+    [id]:{
+      type:'request',id,infeed:i,qty:q,confirmed:0,status:'pending',when:now(),created:Date.now(),requester:corporateUser?.name || "Nao identificado"
+    },...logPatch(`Pedido de ${q} pallet(s) para o Infeed ${i} (solicitante: ${corporateUser?.name || "nao identificado"})`)
+  });
+  $('submit').disabled=false
+});
+// Os pedidos ainda sem entregas podem ser excluidos manualmente.
+$('requests').addEventListener('click', async event => {
+  const button = event.target.closest('button[data-action]');
+  if (!button) return;
+  const request = data[button.dataset.id];
+  if (!request) return;
+
+  if (button.dataset.action === 'delete') {
+    if (!['pending', 'partial'].includes(request.status) || request.confirmed > 0) {
+      note('Somente pedidos sem pallets entregues e fora de atendimento podem ser excluidos.', true);
+      return;
+    }
+    if (!window.confirm(`Excluir o pedido de ${request.qty} pallet(s) do Infeed ${request.infeed}?`)) return;
+    const fresh = (await GRID.state.get()).state || {};
+    const current = fresh[request.id];
+    if (!current || !['pending', 'partial'].includes(current.status) || current.confirmed > 0) {
+      note('O pedido foi alterado por outro operador. Atualize antes de excluir.', true);
+      return;
+    }
+    await write({
+      [request.id]: null,
+      ...logPatch(`Pedido excluido no Infeed ${request.infeed} por ${corporateUser?.name || 'operador nao identificado'}.`)
+    });
+    return;
+  }
+
+  if (button.dataset.action !== 'working' || !selectedRep || active()) return;
+  if (!['pending', 'partial'].includes(request.status)) return;
+  button.disabled = true;
+  const name = repName(selectedRep);
+  await write({
+    [request.id]: { ...request, status: 'working', rep: selectedRep, updated: now() },
+    ...logPatch(`${name} assumiu pedido do Infeed ${request.infeed} (${request.confirmed || 0}/${request.qty} ja entregues)`)
+  });
+});
+// Alterna a tela cheia do navegador ao clicar no botao.
+// Dentro do Grid, o iframe pode impedir a entrada em tela cheia.
+const fullscreenButton = $('fullscreen');
+
+function updateFullscreenButton() {
+  const isFullscreen = Boolean(document.fullscreenElement);
+  fullscreenButton.textContent = isFullscreen ? '⛶ Sair da tela cheia' : '⛶ Tela cheia';
+  fullscreenButton.setAttribute('aria-pressed', String(isFullscreen));
+}
+
+fullscreenButton.addEventListener('click', async () => {
+  try {
+    if (document.fullscreenElement) {
+      await document.exitFullscreen();
+    } else if (document.documentElement.requestFullscreen) {
+      await document.documentElement.requestFullscreen();
+    } else {
+      note('Este navegador nao oferece suporte ao modo de tela cheia.', true);
+    }
+  } catch (error) {
+    note('O Grid ou o navegador bloqueou a tela cheia. Use o botao de tela cheia do Grid ou F11 no notebook.', true);
+  }
+  updateFullscreenButton();
+});
+
+document.addEventListener('fullscreenchange', updateFullscreenButton);
+updateFullscreenButton();
+
+$('operationMode').onclick=() => setOperationMode(!operationMode);
+$('refresh').onclick=load;
+$('bell').onclick=()=>$('notifications').scrollIntoView({
+  behavior:'smooth'
+});
+
+load();
+identifyCorporateUser();
+// Consulta compartilhada somente quando a aba estiver visível e sem gravação em andamento.
+setInterval(()=>{
+  if(!document.hidden&&!busy&&!loading)load()
+},AUTO_REFRESH_MS);
+document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden) {
+    if(operationMode) keepScreenAwake();
+    if(!busy) load();
+  }
+});
+  </script>
+ </body>
+</html>
