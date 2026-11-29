@@ -352,7 +352,7 @@ label {
      📦 Controle de Bandejas
     </h1>
     <div class="sub">
-     Opera&ccedil;&atilde;o &bull; 8 Infeeds &bull; 40 posi&ccedil;&otilde;es
+     Opera&ccedil;&atilde;o &bull; 6 Infeeds &bull; 32 posi&ccedil;&otilde;es
     </div>
    </div>
    <div class="actions">
@@ -389,7 +389,7 @@ label {
       Posi&ccedil;&otilde;es vazias
      </small>
      <strong id="empty">
-      40
+      32
      </strong>
     </div>
     <div class="stat">
@@ -582,6 +582,7 @@ label {
       </div>
      </div>
     </section>
+     
     <section class="card large" data-infeed="21" id="infeed-21">
      <div class="cardhead">
       <h3>
@@ -649,7 +650,7 @@ label {
       </div>
      </div>
     </section>
-    <section class="card large" data-infeed="21" id="infeed-22">
+    <section class="card large" data-infeed="22" id="infeed-22">
      <div class="cardhead">
       <h3>
        Infeed 22
@@ -933,7 +934,7 @@ async function setOperationMode(enabled) {
 }
 
 const max = i => (i === 22 || i === 21) ? 8 : 4;
-const total=40;
+const total=32;
 const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({
   '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
 }[c]));
